@@ -1,0 +1,42 @@
+version: "3.8"
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: jobportal-mongo
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    ports:
+      - "27017:27017"
+
+  backend:
+    build: ./backend
+    container_name: jobportal-backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      # Overrides .env so the backend always talks to the local Mongo container.
+      # Delete this line (and it will fall back to MONGO_URI in .env, e.g. Atlas) if you'd rather use a remote database.
+      MONGO_URI: mongodb://mongo:27017/jobportal
+      NODE_ENV: production
+    depends_on:
+      - mongo
+    volumes:
+      - uploads-data:/app/uploads
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build: ./frontend
+    container_name: jobportal-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  mongo-data:
+  uploads-data:
