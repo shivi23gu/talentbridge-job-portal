@@ -35,7 +35,7 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [location, setLocation] = useState("");
   const [featuredJobs, setFeaturedJobs] = useState([]);
-  const [stats, setStats] = useState({ totalJobs: 0, totalCompanies: 0 });
+  const [stats, setStats] = useState({ totalJobs: null, totalCompanies: null });
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -126,7 +126,7 @@ export default function Home() {
           <div className="flex items-center justify-center gap-10">
             <div className="text-center">
               <div className="font-display text-3xl font-bold text-accent">
-                {stats.totalJobs || 500}+
+                {stats.totalJobs ?? "—"}{stats.totalJobs ? "+" : ""}
               </div>
               <div className="text-slate-500 text-xs uppercase tracking-wider mt-1">
                 Active Jobs
@@ -135,7 +135,7 @@ export default function Home() {
             <div className="w-px h-10 bg-[#1e3a5f]" />
             <div className="text-center">
               <div className="font-display text-3xl font-bold text-accent">
-                {stats.totalCompanies || 150}+
+                {stats.totalCompanies ?? "—"}{stats.totalCompanies ? "+" : ""}
               </div>
               <div className="text-slate-500 text-xs uppercase tracking-wider mt-1">
                 Companies
